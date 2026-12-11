@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<title>BazaarApna – Kharido aur Becho</title>
+<meta name="claude:search" content="Online marketplace jahan koi bhi 10 tak saaf photos ke saath product becha sakta hai aur kharid sakta hai. COD ya UPI payment, 30 minute mein cancel, 7 din mein return, seller se UPI refund aur order tracking. Meesho ya OLX jaisa simple bazaar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--ac:#1c7ed6;--ac3:#7950f2;--ac2:#fff;--bd:#e5e3dc;--ok:#2b8a3e;--er:#e03131;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#f1efe8;--mu:#a3a198;--ac:#4dabf7;--ac3:#9775fa;--ac2:#161615;--bd:#34332f;--ok:#69db7c;--er:#ff8787}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--tx:#f1efe8;--mu:#a3a198;--ac:#4dabf7;--ac3:#9775fa;--ac2:#161615;--bd:#34332f;--ok:#69db7c;--er:#ff8787;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1{margin:0 0 8px;font-size:22px}h1 span{color:var(--ac)}
+nav{display:flex;gap:6px}nav button{flex:1;padding:9px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:600 14px inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+main{max-width:1000px;margin:0 auto;padding:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--mu);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bd)}
+.card .i{padding:9px 10px 11px}.nm{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr{font-weight:700;font-size:17px}.mrp{color:var(--mu);text-decoration:line-through;font-size:13px;margin-left:6px}.off{color:var(--ok);font-size:12px;font-weight:700;margin-left:6px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:var(--ac2);font:700 15px inherit;cursor:pointer;text-align:center;text-decoration:none;margin-top:8px}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.w{background:#25a244;color:#fff}.btn.r{background:var(--card);color:var(--er);border:1px solid var(--er)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px}.row .btn{margin-top:8px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.mu{color:var(--mu);font-size:13px}.empty{text-align:center;color:var(--mu);padding:40px 10px;grid-column:1/-1}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none;padding-top:env(safe-area-inset-top,0px)}
+#ov .in{max-width:640px;margin:0 auto;padding:0 14px 90px}
+.big{width:100%;height:min(75vw,60vh);min-height:260px;object-fit:contain;background:var(--card);border-radius:14px;display:block}
+.gw{position:relative;margin:10px 0}.gw .ar{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.th{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.th img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:2px solid var(--bd);cursor:pointer;flex:none}.th img.on{border-color:var(--ac)}
+.pv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}.pv div{position:relative}.pv img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}.pv button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.top button{border:0;background:none;color:var(--tx);font:600 16px inherit;cursor:pointer}
+.opt{display:flex;gap:8px;margin:6px 0 12px}.opt button{flex:1;padding:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:600 14px inherit;cursor:pointer}.opt button.on{border-color:var(--ac)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--bd);font-size:12px;font-weight:700}
+.pol{background:var(--card);border:1px dashed var(--bd);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mu);margin:8px 0}
+.so{position:absolute;left:8px;bottom:8px;background:var(--er);color:#fff;font:700 12px inherit;padding:3px 8px;border-radius:6px}.bdg{background:var(--er);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}.tl{display:flex;gap:4px;margin:10px 0 4px}.tl div{flex:1;height:6px;border-radius:3px;background:var(--bd)}.tl div.on{background:var(--ok)}.al{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--ac);color:var(--ac2);padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;border-bottom:1px solid var(--bd)}.al.b{background:var(--ok)}.al button{border:0;background:none;color:inherit;font-size:22px;cursor:pointer}.sp{display:flex;gap:10px;align-items:flex-start;padding:3px 0;color:var(--mu);font-size:13px}.sp i{width:12px;height:12px;border-radius:50%;background:var(--bd);margin-top:4px;flex:none}.sp.on{color:var(--tx)}.sp.on i{background:var(--ok)}.btn,nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac3))}.btn.g,.btn.r,.btn.w{background:var(--card)}.btn.w{background:#25a244}.al{background:linear-gradient(135deg,var(--ac),var(--ac3))}.al.b{background:var(--ok)}.qr{display:flex;justify-content:center;margin:10px 0}.qr svg{width:min(260px,70vw);height:auto;border-radius:16px;border:1px solid var(--bd)}
+:root{--hg:linear-gradient(135deg,#1c7ed6,#5f3dc4 60%,#c2255c)}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 16%,var(--bg)) 0,var(--bg) 320px) no-repeat,var(--bg)}
+body::before{background:#1c7ed6}
+header{background:var(--hg);border-bottom:0;box-shadow:0 4px 18px rgba(28,126,214,.35)}
+h1{color:#fff;letter-spacing:.3px}h1 span{color:#ffd43b}
+nav button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(4px)}
+nav button.on{background:#fff;color:#5f3dc4;border-color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hero{background:linear-gradient(135deg,#1c7ed6,#15aabf 50%,#7950f2);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 22px rgba(80,70,220,.3)}
+.hero b{display:block;font-size:20px}.hero span.s{display:block;font-size:13px;opacity:.95;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips i{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4)}
+.card,.box{box-shadow:0 4px 14px rgba(60,80,200,.10);border-color:color-mix(in srgb,var(--ac) 14%,var(--bd))}
+.card{border-radius:18px;transition:transform .15s,box-shadow .15s}.card:active{transform:scale(.98)}
+.card .i{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 7%,var(--card)))}
+.pr{color:var(--ac)}.off{background:color-mix(in srgb,var(--ok) 16%,transparent);padding:1px 7px;border-radius:99px}
+.tag{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+.so{background:linear-gradient(135deg,#e03131,#c2255c)}
+.bdg{background:linear-gradient(135deg,#f03e3e,#e64980)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
+.btn{box-shadow:0 4px 12px rgba(80,70,220,.28)}.btn.g,.btn.r,.btn.w{box-shadow:none}
+.btn.w{background:linear-gradient(135deg,#2f9e44,#12b886);color:#fff}
+.opt button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.pol{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));background:color-mix(in srgb,var(--ac) 7%,var(--card))}
+.sp.on i{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.al{box-shadow:0 4px 14px rgba(80,70,220,.3)}
+#ov{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 12%,var(--bg)) 0,var(--bg) 260px) no-repeat,var(--bg)}
+.top b{color:var(--ac)}
+</style></head><body>
+<header><h1>Bazaar<span>Apna</span></h1>
+<nav><button data-act="tab" data-v="shop">Kharido</button><button data-act="tab" data-v="ord">Orders</button><button data-act="tab" data-v="sell">Becho</button></nav></header>
+<div id="nt"></div><main id="main"></main>
+<div id="ov"><div class="in" id="ovc"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+let noWrite=false,isOwner=false,cfg={},myClaim=null,approved=false,claims=[];const FREE=0;
+let db=null,uid="guest",products=[],orders=[],view="shop",cur=null,pay="cod",qty=1,loaded=false,sell={},pics=[],gal={imgs:[],i:0},ordTab="b",pend=null;
+const CAN=30*60000,RET=7*864e5;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=s=>/^data:image\/(jpeg|png|webp);base64,/.test(s||"")?s:"";
+const rs=n=>"₹"+Number(n).toLocaleString("en-IN");
+const wa=p=>{p=String(p||"").replace(/\D/g,"");return p.length===10?"91"+p:p};
+const dt=t=>new Date(t).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+const fd=d=>new Date(Date.now()+d*864e5).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const upiOk=u=>/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(u);
+try{sell=JSON.parse(localStorage.getItem("seller")||"{}")}catch(e){}
+
+(async()=>{
+  try{db=await claude.use("db");const u=await claude.use("user");if(u){uid=await u.id();isOwner=!!(await u.isOwner());try{if(!isOwner&&(await u.can("data.write"))===false)noWrite=true}catch(x){}}}catch(e){}
+  if(db){
+    db.collection("products").onSnapshot(s=>{products=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);const first=!loaded;loaded=true;if(view==="shop")grid();else if(view==="sell"){if(first||gated()!==!!$("#gate"))render();else mine()}},()=>{loaded=true;if(view==="shop")grid()});
+    db.collection("orders").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);try{navBadge();alerts()}catch(x){}if(view==="ord"&&$("#ov").style.display!=="block")render()},()=>{});
+  }
+  if(db){
+    db.collection("settings").doc("owner").onSnapshot(s=>{cfg=s.exists?s.data():{};if(view==="sell")render()},()=>{});
+    db.collection("approved").doc(uid).onSnapshot(s=>{approved=s.exists;if(view==="sell")render()},()=>{});
+    if(isOwner)db.collection("claims").onSnapshot(s=>{claims=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);try{alerts()}catch(x){}if(view==="sell")render()},()=>{});
+    else db.collection("claims").doc(uid).onSnapshot(s=>{myClaim=s.exists?s.data():null;if(view==="sell")render()},()=>{});
+  }
+  setTimeout(()=>{loaded=true;if(view==="shop")grid()},10000);
+})();
+setInterval(()=>{if(view==="ord"&&$("#ov").style.display!=="block")render()},30000);
+render();
+
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));try{navBadge();alerts()}catch(e){}
+  const m=$("#main");
+  if(view==="shop"){m.innerHTML='<div class="hero"><b>Aapka apna bazaar 🛍️</b><span class="s">Kharido aur becho, ek hi jagah</span><div class="chips"><i>🚚 Delivery tracking</i><i>↩️ 7 din return</i><i>⚡ 30 min cancel</i></div></div><input id="q" placeholder="Product khojo…"><div id="g" class="grid"></div>';grid()}
+  else if(view==="sell"){m.innerHTML=sellH();prev();mine()}
+  else m.innerHTML=ordH();
+}
+function disc(p){return p.mrp>p.price?'<span class="mrp">'+rs(p.mrp)+'</span><span class="off">'+Math.round(100-p.price*100/p.mrp)+"% off</span>":""}
+function grid(){
+  const g=$("#g");if(!g)return;const q=($("#q")?.value||"").toLowerCase();
+  const l=products.filter(p=>(p.name+" "+p.desc+" "+(p.kw||"")).toLowerCase().includes(q));
+  if(!l.length){g.className="grid";g.innerHTML='<div class="empty">'+(!db?"Yeh page sign-in ke saath hi kaam karta hai.":!loaded?"Load ho raha hai…":"Abhi koi product nahi. “Becho” tab se pehla product dalo!")+"</div>";return}
+  g.innerHTML=l.map(p=>'<div class="card" data-act="open" data-id="'+esc(p.id)+'"><div style="position:relative"><img loading="lazy" src="'+img(p.thumb)+'" alt="" style="'+(p.out?"opacity:.45":"")+'">'+(p.out?'<div class="so">Stock khatam</div>':"")+'</div><div class="i"><div class="nm">'+esc(p.name)+'</div><div><span class="pr">'+rs(p.price)+"</span>"+disc(p)+"</div></div></div>").join("");
+}
+
+/* ---------- SELL ---------- */
+function sellH(){
+  return ownerH()+(gated()?gateH():'<div class="box"><b>Apna product becho</b><span class="tag" style="margin-left:8px">'+(isOwner?"Owner · unlimited":approved?"Unlocked · unlimited":products.filter(p=>p.uid===uid).length+"/"+FREE+" free")+'</span><p class="mu">10 tak photo lagao. Photo HD mein save hoti hain taaki kharidne waale ko saaf dikhe.</p>'+
+  '<label>Product ka naam</label><input id="sn" maxlength="80">'+
+  '<label>Selling price (₹)</label><input id="sp" type="number" inputmode="numeric">'+
+  '<label>MRP (₹, optional)</label><input id="sm" type="number" inputmode="numeric">'+
+  '<label>Description</label><textarea id="sd" rows="3" maxlength="500"></textarea>'+
+  '<label>Search keywords (apne hisab se likho, comma se alag karo)</label><input id="sk" maxlength="200" placeholder="jaise: kurti, ladies suit, cotton, gift">'+
+  '<label>Photos (max 10, pehli photo cover banegi)</label><input id="sf" type="file" accept="image/*" multiple><div id="pv" class="pv"></div><button class="btn g" id="ai" data-act="ai" style="display:none">✨ Photo se naam aur description likho</button><div id="am" class="mu"></div>'+
+  '<label>Aapka naam / dukaan</label><input id="sl" value="'+esc(sell.name)+'">'+
+  '<label>WhatsApp number</label><input id="sw" inputmode="tel" value="'+esc(sell.phone)+'">'+
+  '<label>Delivery kitne din mein pahunchegi? (buyer ko dikhegi)</label><select id="sdl"><option value="2">2 din</option><option value="3">3 din</option><option value="4">4 din</option><option value="5" selected>5 din</option><option value="7">7 din</option><option value="10">10 din</option></select>'+
+  '<label>Aapki UPI ID (payment lene aur refund dene ke liye)</label><input id="su" value="'+esc(sell.upi)+'" placeholder="naam@upi">'+
+  '<div class="pol">Dhyan rahe: buyer 30 minute mein cancel kar sakta hai aur delivery ke 7 din tak return maang sakta hai. Refund aapko buyer ki UPI ID par bhejna hoga.</div>'+
+  '<button class="btn" data-act="list" id="lb">Product list karo</button><div id="se" class="mu" style="color:var(--er);margin-top:8px"></div></div>')+'<b>Meri listings</b><div id="mine" style="margin-top:8px"></div>';
+}
+function gated(){return (!isOwner||pv)&&!approved&&products.filter(p=>p.uid===uid).length>=FREE}
+function qrSvg(t){
+  try{
+    const q=qrcode(0,"H");q.addData(t);q.make();
+    const n=q.getModuleCount(),c=10,s=n*c,W=s+50,m=s/2,bs=Math.round(s*.22);let d="";
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))d+='<rect x="'+k*c+'" y="'+r*c+'" width="'+c+'" height="'+c+'" rx="3"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 '+W+' '+W+'"><rect x="-25" y="-25" width="'+W+'" height="'+W+'" fill="#fff"/><g fill="#0b3d91">'+d+'</g><circle cx="'+m+'" cy="'+m+'" r="'+(bs/2+7)+'" fill="#fff"/><circle cx="'+m+'" cy="'+m+'" r="'+bs/2+'" fill="#1c7ed6"/><text x="'+m+'" y="'+m+'" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="'+bs*.6+'" font-weight="700" font-family="system-ui,sans-serif">B</text></svg>';
+  }catch(e){return ""}
+}
+function gateH(){
+  const fee=cfg.fee||20,u=cfg.upi||"8114238566@nyes";
+  const h='<div id="gate" class="box"><div style="font-size:40px">🔒</div><b>Product becho ke liye plan activate karo</b><p class="mu">Ek baar sirf <b>'+rs(fee)+'</b> pay karo. Uske baad aap unlimited product list kar sakte ho.</p>';
+  if(!u)return h+'<div class="mu" style="color:var(--er)">Owner ne abhi payment UPI set nahi ki hai. Thodi der baad try karo.</div></div>';
+  const mc=isOwner?claims.find(c=>c.id===uid):myClaim;
+  if(mc)return h+'<div class="box">⏳ Aapka payment (UTR '+esc(mc.utr)+') verify ho raha hai. Approve hote hi plan active ho jayega.</div><button class="btn g" data-act="reclaim">Galat UTR? Dobara bhejo</button></div>';
+  const link='upi://pay?pa='+encodeURIComponent(u)+'&pn=SACHIN%20KUMAR&am='+fee+'&cu=INR&tn=Listing%20plan',qr=qrSvg(link);
+  return h+(qr?'<b>1. QR scan karke pay karo</b><div class="qr">'+qr+'</div><div class="mu" style="text-align:center">Kisi bhi UPI app se scan karo. Apne phone se ya kisi doosre phone se bhi scan karwa sakte ho.</div>':'')+
+  '<b style="display:block;margin-top:14px">'+(qr?'2. ':'')+'Apne phone ki UPI app se</b><button class="btn" data-act="cp" data-v="'+esc(u)+'">📋 UPI ID copy karo</button><div class="mu" style="margin-top:6px">Copy karke apni UPI app (GPay, PhonePe, Paytm…) kholo, “Send money” mein ID daalo aur '+rs(fee)+' bhejo.</div><a class="btn g" href="'+esc(link)+'">UPI app seedha kholo (sirf Chrome / browser mein chalta hai)</a>'+
+  '<b style="display:block;margin-top:14px">'+(qr?'3. ':'')+'Ya UPI ID par bhejo</b><div class="box" style="margin:6px 0"><b>'+esc(u)+'</b></div><div class="mu">'+rs(fee)+' bhejna hai.</div>'+
+  '<label style="display:block;margin-top:14px">Payment ke baad UTR / transaction number (kisi bhi phone se pay kiya ho)</label><input id="gu"><div id="ge" class="mu" style="color:var(--er)"></div><button class="btn" data-act="claim">Payment ho gaya – plan activate karo</button></div>';
+}
+let ownerOpen=false,pv=false;
+function ownerH(){
+  if(!isOwner)return "";
+  if(!ownerOpen)return '<div class="box" style="border-color:var(--ac)"><b>🔒 Owner panel</b><label style="display:block;margin-top:8px">Code daalo</label><input id="oc" type="password" inputmode="numeric" autocomplete="off"><div id="ocm" class="mu" style="color:var(--er)"></div><button class="btn" data-act="oopen">Kholo</button></div>';
+  if(pv)return '<div class="box" style="border-color:var(--ac)">👀 <b>Seller preview chalu hai</b><div class="mu">Aap abhi seller ki tarah dekh rahe ho.</div><button class="btn g" data-act="pvoff">Preview band karo</button></div>';
+  return '<div class="box" style="border-color:var(--ac)"><b>👑 Owner panel</b><p class="mu">Aap owner ho, aapka plan hamesha active hai. Neeche doosre sellers ke payment verify karo.</p><label>Aapki UPI ID (listing fee yahin aayegi)</label><input id="ou" value="'+esc(cfg.upi||"8114238566@nyes")+'" placeholder="naam@upi"><label>Fee (₹)</label><input id="of" type="number" value="'+(cfg.fee||20)+'"><button class="btn" data-act="ocfg">Save karo</button><button class="btn g" data-act="pvon">👀 Seller ki tarah dekho</button><div id="oe" class="mu"></div>'+(claims.length?'<b style="display:block;margin-top:12px">Payment verify karo ('+claims.length+')</b>'+claims.map(c=>'<div class="box" style="margin:8px 0 0"><div><b>'+esc(c.name||"Seller")+'</b> · '+rs(c.amt)+' · UTR <b>'+esc(c.utr)+'</b></div><div class="mu">'+dt(c.t)+'</div><div class="row"><button class="btn" data-act="oap" data-id="'+esc(c.id)+'">Approve</button><button class="btn r" data-act="orj" data-id="'+esc(c.id)+'">Reject</button></div></div>').join(""):'<div class="mu" style="margin-top:8px">Koi payment verify karne ko nahi.</div>')+'</div>';
+}
+function prev(){const e=$("#pv"),b=$("#ai");if(b)b.style.display=pics.length?"block":"none";if(e)e.innerHTML=pics.map((p,i)=>'<div><img src="'+p.full+'" alt=""><button data-act="rm" data-i="'+i+'">×</button></div>').join("")}
+function mine(){
+  const e=$("#mine");if(!e)return;const l=products.filter(p=>p.uid===uid);
+  e.innerHTML=l.length?l.map(p=>'<div class="box" style="display:flex;gap:10px;align-items:center"><img src="'+img(p.thumb)+'" alt="" style="width:56px;height:56px;border-radius:8px;object-fit:cover"><div style="flex:1"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div>'+(p.out?'<span class="tag">Stock khatam</span>':'')+'</div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn '+(p.out?'':'g')+'" style="width:auto;padding:8px 12px;margin:0" data-act="stock" data-id="'+esc(p.id)+'">'+(p.out?'Wapas chalu karo':'Stock khatam')+'</button><button class="btn r" style="width:auto;padding:8px 12px;margin:0" data-act="del" data-id="'+esc(p.id)+'">Hatao</button></div></div>').join(""):'<div class="mu">Abhi koi listing nahi.</div>';
+}
+function shrink(f,max,lim){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{let m=max,q=.9,d;for(let k=0;k<9;k++){const r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",q);if(d.length<=lim)break;if(q>.72)q-=.06;else m*=.88}ok(d)};im.onerror=no;im.src=URL.createObjectURL(f)})}
+async function addPics(files){
+  const er=$("#se");
+  for(const f of files){if(pics.length>=10){er.textContent="Sirf 10 photo tak.";break}
+    try{pics.push({f,full:await shrink(f,1200,170000)});prev()}catch(e){er.textContent="Ek photo load nahi hui."}}
+  if(pics.length&&!$("#sn").value.trim()&&!$("#sd").value.trim())autoFill(false);
+}
+function dataBlob(d){const m=d.match(/^data:([^;]+);base64,(.*)$/),b=atob(m[2]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:m[1]})}
+let aiBusy=false;
+async function autoFill(force){
+  const m=$("#am");if(aiBusy||!pics.length||!m)return;
+  let s=null;try{s=await claude.use("sample")}catch(e){}
+  if(!s){$("#ai").style.display="none";return}
+  aiBusy=true;m.textContent="Photo dekh kar naam aur description likh raha hoon…";
+  try{
+    const r=await s.json("Ye ek product ki photo hai jo online bechne ke liye lagayi gayi hai. Sirf jo photo mein saaf dikh raha hai usi ke aadhar par product ka chhota title (max 60 characters, Hinglish ya English, brand tabhi jab photo mein saaf likha ho) aur description (3 se 4 chhote vaakya, Hinglish, rang, material, banawat aur use batao) likho. Jo photo mein na dikhe wo mat likho aur koi jhootha daava mat karo. Sirf JSON do: {\"title\":\"...\",\"desc\":\"...\"}",{images:[dataBlob(pics[0].full)],modelTier:"quick"});
+    const n=$("#sn"),d=$("#sd");
+    if(n&&r&&r.title&&(force||!n.value.trim()))n.value=String(r.title).slice(0,80);
+    if(d&&r&&r.desc&&(force||!d.value.trim()))d.value=String(r.desc).slice(0,500);
+    m.textContent="Naam aur description likh diya. Ek baar padh kar zaroorat ho to badal lo.";
+  }catch(e){m.textContent=e&&e.code==="not_granted"?"Allow nahi kiya, naam aur description khud likh do.":"Abhi khud se nahi likh paya, aap khud likh do ya dobara try karo.";if(e&&e.code==="not_granted")$("#ai").style.display="none"}
+  aiBusy=false;
+}
+async function listIt(){
+  const v=i=>$("#"+i).value.trim(),er=m=>{$("#se").textContent=m};
+  const p={name:v("sn"),price:+v("sp"),mrp:+v("sm")||0,desc:v("sd"),seller:v("sl"),phone:v("sw"),upi:v("su"),uid,t:Date.now(),n:pics.length,days:+v("sdl")||5,kw:v("sk"),out:false};
+  if(!p.name||!(p.price>0))return er("Naam aur sahi price daalo.");
+  if(!pics.length)return er("Kam se kam 1 photo lagao.");
+  if(!p.seller||wa(p.phone).length<12)return er("Apna naam aur 10 digit WhatsApp number daalo.");
+  if(!upiOk(p.upi))return er("Sahi UPI ID daalo (jaise naam@upi). Refund ke liye zaroori hai.");
+  if(gated())return er("Pehle ₹ fee pay karke plan activate karo. Becho tab dobara kholo.");
+  if(!db)return er("Sign-in ke bina listing save nahi hogi.");
+  $("#lb").disabled=true;const id="p"+p.t;
+  try{
+    p.thumb=await shrink(pics[0].f,500,55000);
+    for(let i=0;i<pics.length;i++){er("Photo upload "+(i+1)+"/"+pics.length+"…");await db.collection("pics").doc(id+"_"+i).set({d:pics[i].full,pid:id})}
+    await db.collection("products").doc(id).set(p);
+    sell={name:p.seller,phone:p.phone,upi:p.upi};try{localStorage.setItem("seller",JSON.stringify(sell))}catch(e){}
+    pics=[];view="shop";render();
+  }catch(e){er("Save nahi hua. Dobara try karo.");$("#lb").disabled=false}
+}
+async function delP(id){
+  const p=products.find(x=>x.id===id);if(!db||!p||p.uid!==uid)return;
+  try{for(let i=0;i<(p.n||0);i++)await db.collection("pics").doc(id+"_"+i).delete();await db.collection("products").doc(id).delete()}catch(e){}
+}
+
+/* ---------- DETAIL / CHECKOUT ---------- */
+function ov(h){$("#ovc").innerHTML=h;$("#ov").style.display="block";$("#ov").scrollTop=0}
+function closeOv(){$("#ov").style.display="none";if(view==="ord")render()}
+function galR(){
+  const g=$("#gal");if(!g)return;const l=gal.imgs,n=l.length;
+  g.innerHTML='<div class="gw"><img class="big" src="'+l[gal.i]+'" alt="">'+(n>1?'<button class="ar" style="left:8px" data-act="gp">‹</button><button class="ar" style="right:8px" data-act="gn">›</button>':"")+"</div>"+(n>1?'<div class="th">'+l.map((s,i)=>'<img class="'+(i===gal.i?"on":"")+'" src="'+s+'" data-act="gi" data-i="'+i+'" alt="">').join("")+"</div>":"");
+}
+async function detail(p){
+  cur=p;gal={imgs:[img(p.thumb)],i:0};
+  ov('<div class="top"><button data-act="close">← Wapas</button></div><div id="gal"></div><h2 style="margin:6px 0">'+esc(p.name)+'</h2><div><span class="pr" style="font-size:24px">'+rs(p.price)+"</span>"+disc(p)+'</div><p style="white-space:pre-wrap">'+esc(p.desc)+'</p><p class="mu">Seller: '+esc(p.seller)+'</p><div class="box">🚚 Delivery: <b>'+(p.days||5)+' din mein</b> · lagbhag <b>'+fd(p.days||5)+'</b> tak</div><div class="pol">30 minute tak cancel · delivery ke 7 din tak return · refund seedha aapki UPI ID par</div><div class="bar">'+(p.out?'<button class="btn" disabled>Stock khatam (Out of stock)</button>':'<button class="btn" data-act="buy">Buy Now</button>')+'</div>');
+  galR();
+  if(p.n>0&&db){
+    const r=await Promise.all([...Array(p.n)].map((_,i)=>db.collection("pics").doc(p.id+"_"+i).get().then(s=>s.exists?s.data().d:null).catch(()=>null)));
+    const l=r.map(img).filter(Boolean);if(l.length&&cur===p){gal.imgs=l;galR()}
+  }
+}
+function checkout(){
+  pay="cod";qty=1;const p=cur;
+  ov('<div class="top"><button data-act="open" data-id="'+esc(p.id)+'">← Wapas</button><b>Checkout</b><span></span></div><div class="box" style="display:flex;gap:10px"><img src="'+img(p.thumb)+'" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover"><div><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div></div></div>'+
+  '<div class="box">🚚 Delivery lagbhag <b>'+fd(p.days||5)+'</b> tak ('+(p.days||5)+' din mein)</div><label>Quantity</label><select id="bq"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>'+
+  '<label>Aapka naam</label><input id="bn"><label>Mobile number</label><input id="bp" inputmode="tel"><label>Poora address</label><textarea id="ba" rows="3"></textarea><label>Pincode</label><input id="bz" inputmode="numeric" maxlength="6">'+
+  '<label>Payment ka tareeka</label><div class="opt"><button data-act="pay" data-m="cod" class="on">Cash on Delivery</button><button data-act="pay" data-m="upi">UPI / Online</button></div><div id="pb"></div><div class="pol">Order ke 30 minute tak cancel kar sakte hain. Delivery ke 7 din tak return.</div><div id="ce" class="mu" style="color:var(--er)"></div>'+
+  '<div class="bar"><button class="btn" data-act="place" id="pl">Order pakka karo – <span id="tt">'+rs(p.price)+'</span></button></div>');
+}
+function payBox(){
+  const p=cur,t=p.price*qty,b=$("#pb");
+  b.innerHTML=pay==="cod"?'<div class="box mu">Saaman milne par cash dena hai. Koi advance nahi.</div>':
+  '<div class="box"><div>Seller UPI ID: <b>'+esc(p.upi)+'</b></div><button class="btn" data-act="cp" data-v="'+esc(p.upi)+'">📋 UPI ID copy karo</button><div class="mu" style="margin-top:6px">ID copy karke apni UPI app se '+rs(t)+' bhejo.</div><a class="btn g" href="upi://pay?pa='+encodeURIComponent(p.upi)+"&pn="+encodeURIComponent(p.seller)+"&am="+t+'&cu=INR">UPI app seedha kholo (sirf Chrome / browser mein)</a><label style="display:block;margin-top:10px">Payment ke baad UTR / transaction number</label><input id="ut"><label>Aapki UPI ID (cancel ya return par refund yahin aayega)</label><input id="ru" placeholder="naam@upi"></div>';
+}
+async function place(){
+  const p=cur,g=i=>($("#"+i)?.value||"").trim(),ce=m=>{$("#ce").textContent=m};
+  const fresh=products.find(x=>x.id===p.id);if(fresh&&fresh.out)return ce("Yeh product abhi stock mein nahi hai.");
+  const o={days:p.days||5,eta:Date.now()+(p.days||5)*864e5,pid:p.id,pname:p.name,thumb:p.thumb,price:p.price,qty,total:p.price*qty,sid:p.uid,sname:p.seller,sphone:p.phone,supi:p.upi,bname:g("bn"),bphone:g("bp"),addr:g("ba"),pin:g("bz"),pay,utr:g("ut"),refUpi:g("ru"),t:Date.now(),status:"New",buid:uid};
+  if(!o.bname||!o.addr)return ce("Naam aur address daalo.");
+  if(wa(o.bphone).length<12)return ce("Sahi 10 digit mobile number daalo.");
+  if(!/^\d{6}$/.test(o.pin))return ce("6 digit pincode daalo.");
+  if(pay==="upi"){if(!o.utr)return ce("Payment ke baad UTR number daalo.");if(!upiOk(o.refUpi))return ce("Refund ke liye sahi UPI ID daalo.")}
+  if(!db)return ce("Sign-in zaroori hai.");
+  $("#pl").disabled=true;const id="o"+o.t;
+  try{await db.collection("orders").doc(id).set(o)}catch(e){ce("Order save nahi hua. Dobara try karo.");$("#pl").disabled=false;return}
+  const msg="Namaste! Naya order:\n"+o.pname+" x"+qty+" = "+rs(o.total)+"\nPayment: "+(pay==="cod"?"COD":"UPI (UTR "+o.utr+")")+"\nNaam: "+o.bname+"\nMobile: "+o.bphone+"\nAddress: "+o.addr+" - "+o.pin;
+  ov('<div style="text-align:center;padding:40px 0 10px"><div style="font-size:56px">✅</div><h2>Order ho gaya!</h2><p class="mu">'+esc(p.name)+' x'+qty+' · '+rs(o.total)+' · '+(pay==="cod"?"COD":"UPI")+'</p></div><div class="box">🚚 Delivery lagbhag <b>'+fd(p.days||5)+'</b> tak. Order ka status aur tracking “Orders” tab mein dekho.</div><p><b>Zaroori:</b> neeche green button dabakar order seller ko WhatsApp par bhejo, taaki use turant pata chal jaye. Cancel 30 minute tak “Orders” tab se hoga.</p><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/'+wa(p.phone)+"?text="+encodeURIComponent(msg)+'">Seller ko WhatsApp bhejo</a><button class="btn" data-act="goord">Mere orders dekho</button><button class="btn g" data-act="home">Aur shopping karo</button>');
+}
+
+/* ---------- ORDERS ---------- */
+const ST={New:"Naya order",Confirmed:"Seller ne confirm kiya",Shipped:"Bhej diya",OutForDelivery:"Delivery ke liye nikla",Delivered:"Deliver ho gaya",Cancelled:"Cancel",ReturnRequested:"Return maanga",ReturnApproved:"Return approve",ReturnRejected:"Return reject",Refunded:"Refund ho gaya"};
+const canCancel=o=>(o.status==="New"||o.status==="Confirmed")&&Date.now()-o.t<CAN;
+const canReturn=o=>o.status==="Delivered"&&o.delAt&&Date.now()-o.delAt<RET;
+const needRefund=o=>!o.refund&&((o.status==="Cancelled"&&o.pay==="upi")||o.status==="ReturnApproved");
+function card(o,side){
+  const b=side==="b",nr=needRefund(o);
+  let h='<div class="box"><div style="display:flex;gap:10px"><img src="'+img(o.thumb)+'" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover"><div style="flex:1"><div class="nm" style="white-space:normal">'+esc(o.pname)+" x"+o.qty+'</div><div class="pr">'+rs(o.total)+'</div><span class="tag">'+esc(ST[o.status]||o.status)+(nr?" – refund baaki":"")+'</span></div></div>';
+  h+='<div class="mu" style="margin-top:8px">'+dt(o.t)+" · "+(o.pay==="cod"?"COD":"UPI "+esc(o.utr))+"</div>";
+  if(!b&&o.status==="New")h+='<div style="color:var(--ok);font-weight:700;margin-top:6px">🔔 Naya order aaya hai! Jaldi bhejo.</div>';
+  if(o.status!=="Cancelled"){h+='<div style="margin-top:10px">'+[["Order hua",o.t],["Seller ne confirm kiya",o.confAt],["Bheja gaya"+(o.courier?" ("+esc(o.courier)+")":""),o.shipAt],["Delivery ke liye nikla",o.ofdAt],["Deliver ho gaya",o.delAt]].map(s=>'<div class="sp '+(s[1]?"on":"")+'"><i></i><div>'+s[0]+(s[1]?" · "+dt(s[1]):"")+"</div></div>").join("")+"</div>"}else h+='<div class="mu" style="color:var(--er)">❌ Order cancel ho gaya</div>';
+  if(o.eta&&!o.delAt&&o.status!=="Cancelled")h+='<div class="mu">🚚 Pahunchne ki date: <b>'+new Date(o.eta).toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"</b>"+(o.shipAt?"":" (seller bhejega tab update hogi)")+(Date.now()>o.eta?" · <span style='color:var(--er)'>late hai, seller se baat karo</span>":"")+"</div>";
+  if(o.courier)h+='<div class="mu">Courier: '+esc(o.courier)+(o.trk?" · Tracking no: "+esc(o.trk):"")+"</div>";
+  if(b){h+='<div class="mu">Seller: '+esc(o.sname)+"</div>"}
+  else h+='<div class="mu">Buyer: '+esc(o.bname)+" · "+esc(o.bphone)+"<br>"+esc(o.addr)+" - "+esc(o.pin)+"</div>";
+  if(o.ret)h+='<div class="mu">Return wajah: '+esc(o.ret.reason)+"</div>";
+  if(o.refund)h+='<div class="mu" style="color:var(--ok)">Refund bheja: '+rs(o.total)+" · UTR "+esc(o.refund.utr)+" · "+dt(o.refund.t)+"</div>";
+  if(o.status==="Cancelled"&&o.cancelBy)h+='<div class="mu">Cancel kisne kiya: '+(o.cancelBy==="b"?"Buyer":"Seller")+"</div>";
+  let a="";
+  if(b){
+    if(canCancel(o))a+='<button class="btn r" data-act="cancel" data-id="'+o.id+'">Order cancel karo ('+Math.max(1,Math.ceil((o.t+CAN-Date.now())/6e4))+' min baaki)</button>';
+    else if(o.status==="New"||o.status==="Confirmed")h+='<div class="mu">30 minute beet gaye, ab cancel nahi ho sakta.</div>';
+    if(o.status==="Shipped"||o.status==="OutForDelivery")a+='<button class="btn" data-act="deliv" data-id="'+o.id+'">Saaman mil gaya</button>';
+    if(canReturn(o))a+='<button class="btn g" data-act="retui" data-id="'+o.id+'">Return karo ('+Math.ceil((o.delAt+RET-Date.now())/864e5)+' din baaki)</button>';
+    else if(o.status==="Delivered")h+='<div class="mu">7 din ki return limit khatam.</div>';
+    if(nr)h+='<div class="mu">Seller aapki UPI ID '+esc(o.ret?.refUpi||o.refUpi)+" par "+rs(o.total)+" bhejega.</div>";
+    a+='<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/'+wa(o.sphone)+'">Seller se baat karo</a>';
+  }else{
+    if(o.status==="New")a+='<div class="row"><button class="btn" data-act="conf" data-id="'+o.id+'">Order confirm karo</button><button class="btn r" data-act="cancel" data-id="'+o.id+'">Cancel</button></div>';
+    if(o.status==="Confirmed")a+='<div class="row"><button class="btn" data-act="ship" data-id="'+o.id+'">Bhej diya</button><button class="btn r" data-act="cancel" data-id="'+o.id+'">Cancel</button></div>';
+    if(o.status==="Shipped")a+='<button class="btn" data-act="ofd" data-id="'+o.id+'">Delivery ke liye nikla</button>';
+    if(o.status==="OutForDelivery")a+='<button class="btn" data-act="deliv" data-id="'+o.id+'">Deliver ho gaya</button>';
+    if(o.status==="ReturnRequested")a+='<div class="row"><button class="btn" data-act="rapp" data-id="'+o.id+'">Return approve</button><button class="btn r" data-act="rrej" data-id="'+o.id+'">Reject</button></div>';
+    if(nr)a+='<button class="btn" data-act="refui" data-id="'+o.id+'">Refund karo '+rs(o.total)+'</button>';
+    a+='<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/'+wa(o.bphone)+'">Buyer se baat karo</a>';
+  }
+  return h+a+"</div>";
+}
+function ordH(){
+  const bl=orders.filter(o=>o.buid===uid),sl=orders.filter(o=>o.sid===uid),l=ordTab==="b"?bl:sl;
+  return '<div class="opt"><button data-act="otab" data-v="b" class="'+(ordTab==="b"?"on":"")+'">Maine kharida ('+bl.length+')</button><button data-act="otab" data-v="s" class="'+(ordTab==="s"?"on":"")+'">Maine becha ('+sl.length+')</button></div><div class="pol">Cancel: order ke 30 minute tak. Return: delivery ke 7 din tak. Refund seller buyer ki UPI ID par bhejta hai.</div>'+(l.length?l.map(o=>card(o,ordTab)).join(""):'<div class="empty">Abhi koi order nahi.</div>');
+}
+async function upd(id,obj){try{await db.collection("orders").doc(id).update(obj)}catch(e){}closeOv()}
+const get=id=>orders.find(o=>o.id===id);
+function conf(txt,fn){pend=fn;ov('<div class="top"><button data-act="close">← Wapas</button></div><div class="box"><b>'+esc(txt)+'</b></div><button class="btn" data-act="yes">Haan, pakka</button><button class="btn g" data-act="close">Nahi</button>')}
+let lastSt=null,dis={},shown={},ac=null;
+try{lastSt=JSON.parse(localStorage.getItem("lst")||"null")}catch(e){}
+lastSt=lastSt||{};
+const skey=o=>o.status+(o.refund?"R":"");
+function saveSt(){try{localStorage.setItem("lst",JSON.stringify(lastSt))}catch(e){}}
+function seen(id){const o=get(id);if(o){lastSt[id]=skey(o);saveSt()}}
+document.addEventListener("click",()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}});
+function ping(t){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if(ac){const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);g.gain.value=.15;o.frequency.value=880;o.start();o.stop(ac.currentTime+.25)}}catch(e){}try{if(window.Notification&&Notification.permission==="granted")new Notification("BazaarApna",{body:t})}catch(e){}}
+function alerts(){
+  const L=[],sn=orders.filter(o=>o.sid===uid&&o.status==="New"),sr=orders.filter(o=>o.sid===uid&&(o.status==="ReturnRequested"||needRefund(o)));
+  if(sn.length)L.push({k:"sn"+sn.map(o=>o.id).join(),c:"",t:"🔔 "+sn.length+" naya order aaya hai! "+sn[0].pname+(sn.length>1?" + "+(sn.length-1)+" aur":"")+" – confirm karo",tab:"s"});
+  if(sr.length)L.push({k:"sr"+sr.map(o=>o.id+skey(o)).join(),c:"",t:"↩️ "+sr.length+" return / refund ka kaam baaki hai",tab:"s"});
+  if(isOwner&&claims.length)L.push({k:"oc"+claims.map(c=>c.id).join(),c:"",t:"💰 "+claims.length+" seller ka payment verify karna baaki hai",tab:"o"});
+  if(noWrite)L.push({k:"nw",c:"",t:"⚠️ Aapke paas order ya listing ka access nahi hai. Owner se Contributor access maango.",tab:"b"});
+  let ch=false;
+  orders.filter(o=>o.buid===uid).forEach(o=>{
+    if(!lastSt[o.id]||(view==="ord"&&ordTab==="b")){if(lastSt[o.id]!==skey(o)){lastSt[o.id]=skey(o);ch=true}return}
+    if(lastSt[o.id]!==skey(o))L.push({k:"b"+o.id+skey(o),c:"b",id:o.id,t:"📦 "+o.pname+": "+(o.refund?"Refund ho gaya":ST[o.status]||o.status),tab:"b"})
+  });
+  if(ch)saveSt();
+  const vis=L.filter(x=>!dis[x.k]);
+  vis.forEach(x=>{if(!shown[x.k]){shown[x.k]=1;ping(x.t)}});
+  $("#nt").innerHTML=vis.map(x=>'<div class="al '+x.c+'" data-act="alg" data-tab="'+x.tab+'" data-id="'+(x.id||"")+'"><span>'+esc(x.t)+'</span><button data-act="ald" data-k="'+esc(x.k)+'" data-id="'+(x.id||"")+'">×</button></div>').join("");
+  document.title=(vis.length?"("+vis.length+") ":"")+"BazaarApna";
+}
+function navBadge(){const n=orders.filter(o=>o.sid===uid&&(o.status==="New"||o.status==="ReturnRequested"||needRefund(o))).length,b=document.querySelector('nav button[data-v="ord"]');if(b)b.innerHTML="Orders"+(n?'<span class="bdg">'+n+"</span>":"")}
+function shipUi(o){ov('<div class="top"><button data-act="close">← Wapas</button><b>Bhejne ki details</b><span></span></div><div class="box"><b>'+esc(o.pname)+" x"+o.qty+'</b><div class="mu">'+esc(o.bname)+" · "+esc(o.addr)+" - "+esc(o.pin)+'</div></div><label>Courier / kaise bhej rahe ho</label><input id="sc" placeholder="India Post, Delhivery, khud…"><label>Tracking number (agar hai)</label><input id="st"><label>Kitne din mein pahunchega?</label><select id="sdy">'+[1,2,3,4,5,7,10].map(d=>'<option value="'+d+'"'+(d===(o.days||5)?" selected":"")+'>'+d+" din</option>").join("")+'</select><div id="ce" class="mu" style="color:var(--er)"></div><button class="btn" data-act="shipgo" data-id="'+o.id+'">Bhej diya – confirm</button>')}
+function retUi(o){
+  ov('<div class="top"><button data-act="close">← Wapas</button><b>Return request</b><span></span></div><div class="box"><b>'+esc(o.pname)+'</b><div class="mu">Return seller ke approve karne par hoga. Refund '+rs(o.total)+' aapki UPI ID par aayega.</div></div><label>Return ki wajah</label><textarea id="rr" rows="3"></textarea><label>Refund ke liye aapki UPI ID</label><input id="ru2" value="'+esc(o.refUpi||"")+'" placeholder="naam@upi"><div id="ce" class="mu" style="color:var(--er)"></div><button class="btn" data-act="retgo" data-id="'+o.id+'">Return request bhejo</button>');
+}
+function refUi(o){
+  const u=o.ret?.refUpi||o.refUpi;
+  ov('<div class="top"><button data-act="close">← Wapas</button><b>Refund karo</b><span></span></div><div class="box"><div>Buyer: <b>'+esc(o.bname)+'</b></div><div>UPI ID: <b>'+esc(u)+'</b></div><div class="pr">'+rs(o.total)+'</div></div><button class="btn" data-act="cp" data-v="'+esc(u)+'">📋 UPI ID copy karo</button><a class="btn g" href="upi://pay?pa='+encodeURIComponent(u)+"&pn="+encodeURIComponent(o.bname)+"&am="+o.total+'&cu=INR&tn=Refund">UPI app seedha kholo (sirf Chrome / browser mein)</a><label style="display:block;margin-top:12px">Refund bhejne ke baad UTR number</label><input id="ut2"><div id="ce" class="mu" style="color:var(--er)"></div><button class="btn" data-act="refgo" data-id="'+o.id+'">Refund ho gaya – confirm</button>');
+}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act,id=t.dataset.id,o=id&&get(id);
+  if(a==="tab"){view=t.dataset.v;if(view==="sell")try{window.Notification&&Notification.permission==="default"&&Notification.requestPermission()}catch(x){}render()}
+  else if(a==="open"){const p=products.find(x=>x.id===id);if(p)detail(p)}
+  else if(a==="close")closeOv();
+  else if(a==="home"){$("#ov").style.display="none";view="shop";render()}
+  else if(a==="goord"){$("#ov").style.display="none";view="ord";ordTab="b";render()}
+  else if(a==="buy"){const q=products.find(x=>x.id===cur.id);if(q&&q.out)return detail(q);if(q)cur=q;checkout();payBox()}
+  else if(a==="pay"){pay=t.dataset.m;document.querySelectorAll(".opt button").forEach(b=>b.classList.toggle("on",b===t));payBox()}
+  else if(a==="place")place();
+  else if(a==="list")listIt();
+  else if(a==="rm"){pics.splice(+t.dataset.i,1);prev()}
+  else if(a==="ai")autoFill(true);
+  else if(a==="claim"){const v=$("#gu").value.trim();if(pv)return $("#ge").textContent="Yeh sirf preview hai, payment submit nahi hoga.";if(v.length<6)return $("#ge").textContent="Sahi UTR number daalo.";try{await db.collection("claims").doc(uid).set({uid,name:sell.name||"Seller",utr:v,amt:cfg.fee||20,t:Date.now()})}catch(x){$("#ge").textContent="Bhej nahi paya, dobara try karo."}}
+  else if(a==="oopen"){if($("#oc").value.trim()==="2025"){ownerOpen=true;render()}else $("#ocm").textContent="Galat code."}
+  else if(a==="pvon"){pv=true;render()}
+  else if(a==="pvoff"){pv=false;render()}
+  else if(a==="cp"){const v=t.dataset.v;let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(x){}
+    if(!ok)try{const ta=document.createElement("textarea");ta.value=v;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(x){}
+    t.textContent=ok?"✓ Copy ho gaya: "+v:"Copy nahi hua. ID: "+v}
+  else if(a==="reclaim"){try{await db.collection("claims").doc(uid).delete()}catch(x){}}
+  else if(a==="ocfg"){const u=$("#ou").value.trim(),f=+$("#of").value||20,m=$("#oe");if(!upiOk(u))return m.textContent="Sahi UPI ID daalo.";try{await db.collection("settings").doc("owner").set({upi:u,fee:f})}catch(x){m.textContent="Save nahi hua."}}
+  else if(a==="oap"&&isOwner)conf("Pehle apne UPI app mein check karo ki payment aa gaya hai. Tabhi approve karo.",async()=>{try{await db.collection("approved").doc(id).set({t:Date.now()});await db.collection("claims").doc(id).delete()}catch(x){}closeOv()});
+  else if(a==="orj"&&isOwner)conf("Is payment ko reject karna hai?",async()=>{try{await db.collection("claims").doc(id).delete()}catch(x){}closeOv()});
+  else if(a==="stock"){const p=products.find(x=>x.id===id);if(p&&p.uid===uid&&db)try{await db.collection("products").doc(id).update({out:!p.out})}catch(x){}}
+  else if(a==="del")delP(id);
+  else if(a==="gi"){gal.i=+t.dataset.i;galR()}
+  else if(a==="gp"){gal.i=(gal.i+gal.imgs.length-1)%gal.imgs.length;galR()}
+  else if(a==="gn"){gal.i=(gal.i+1)%gal.imgs.length;galR()}
+  else if(a==="otab"){ordTab=t.dataset.v;render()}
+  else if(a==="alg"){if(t.dataset.tab==="o"){view="sell"}else{ordTab=t.dataset.tab;view="ord"}if(id)seen(id);$("#ov").style.display="none";render();alerts()}
+  else if(a==="ald"){dis[t.dataset.k]=1;if(id)seen(id);alerts()}
+  else if(a==="yes"){const f=pend;pend=null;if(f)f()}
+  else if(a==="cancel"&&o){
+    if(ordTab==="b"&&!canCancel(o))return render();
+    conf("Order cancel karna hai?"+(o.pay==="upi"?" Seller aapki UPI ID par refund bhejega.":""),()=>{const x=get(id);if(x&&(x.status==="New"||x.status==="Confirmed")&&(ordTab==="s"||canCancel(x)))upd(id,{status:"Cancelled",cancelBy:ordTab,cancelAt:Date.now()});else closeOv()});
+  }
+  else if(a==="conf"&&o)upd(id,{status:"Confirmed",confAt:Date.now()});
+  else if(a==="ofd"&&o)upd(id,{status:"OutForDelivery",ofdAt:Date.now()});
+  else if(a==="ship"&&o)shipUi(o);
+  else if(a==="shipgo"&&o){const c=$("#sc").value.trim();if(!c)return $("#ce").textContent="Courier ya bhejne ka tareeka likho.";upd(id,{status:"Shipped",shipAt:Date.now(),courier:c,trk:$("#st").value.trim(),eta:Date.now()+(+$("#sdy").value||5)*864e5})}
+  else if(a==="deliv"&&o)upd(id,{status:"Delivered",delAt:Date.now()});
+  else if(a==="retui"&&o){if(canReturn(o))retUi(o);else render()}
+  else if(a==="retgo"&&o){
+    const r=$("#rr").value.trim(),u=$("#ru2").value.trim();
+    if(!canReturn(o))return $("#ce").textContent="Return ki 7 din ki limit khatam ho gayi.";
+    if(r.length<3)return $("#ce").textContent="Return ki wajah likho.";
+    if(!upiOk(u))return $("#ce").textContent="Sahi UPI ID daalo.";
+    upd(id,{status:"ReturnRequested",ret:{reason:r,refUpi:u,at:Date.now()}});
+  }
+  else if(a==="rapp"&&o)upd(id,{status:"ReturnApproved"});
+  else if(a==="rrej"&&o)conf("Return reject karna hai? Buyer se pehle WhatsApp par baat kar lein.",()=>upd(id,{status:"ReturnRejected"}));
+  else if(a==="refui"&&o)refUi(o);
+  else if(a==="refgo"&&o){
+    const u=$("#ut2").value.trim();if(u.length<6)return $("#ce").textContent="Refund ka UTR number daalo.";
+    upd(id,{status:"Refunded",refund:{utr:u,t:Date.now()}});
+  }
+});
+document.addEventListener("input",e=>{if(e.target.id==="q")grid()});
+document.addEventListener("change",e=>{
+  if(e.target.id==="bq"){qty=+e.target.value;$("#tt").textContent=rs(cur.price*qty);payBox()}
+  if(e.target.id==="sf"){const f=[...e.target.files];e.target.value="";addPics(f)}
+});
+</script></body></html>
