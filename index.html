@@ -75,7 +75,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color
 <div id="ov"><div class="in" id="ovc"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-let noWrite=false,isOwner=false,cfg={},myClaim=null,approved=false,claims=[];const FREE=0;
+let noWrite=false,isOwner=false,cfg={},myClaim=null,planExp=0,claims=[];const FREE=0;
 let db=null,uid="guest",products=[],orders=[],view="shop",cur=null,pay="cod",qty=1,loaded=false,sell={},pics=[],gal={imgs:[],i:0},ordTab="b",pend=null;
 const CAN=30*60000,RET=7*864e5;
 const $=s=>document.querySelector(s);
@@ -96,7 +96,7 @@ try{sell=JSON.parse(localStorage.getItem("seller")||"{}")}catch(e){}
   }
   if(db){
     db.collection("settings").doc("owner").onSnapshot(s=>{cfg=s.exists?s.data():{};if(view==="sell")render()},()=>{});
-    db.collection("approved").doc(uid).onSnapshot(s=>{approved=s.exists;if(view==="sell")render()},()=>{});
+    db.collection("approved").doc(uid).onSnapshot(s=>{const d=s.exists?s.data():null;planExp=d?(d.exp||(d.t||0)+30*864e5):0;if(view==="sell")render()},()=>{});
     if(isOwner)db.collection("claims").onSnapshot(s=>{claims=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);try{alerts()}catch(x){}if(view==="sell")render()},()=>{});
     else db.collection("claims").doc(uid).onSnapshot(s=>{myClaim=s.exists?s.data():null;if(view==="sell")render()},()=>{});
   }
@@ -122,7 +122,7 @@ function grid(){
 
 /* ---------- SELL ---------- */
 function sellH(){
-  return ownerH()+(gated()?gateH():'<div class="box"><b>Apna product becho</b><span class="tag" style="margin-left:8px">'+(isOwner?"Owner · unlimited":approved?"Unlocked · unlimited":products.filter(p=>p.uid===uid).length+"/"+FREE+" free")+'</span><p class="mu">10 tak photo lagao. Photo HD mein save hoti hain taaki kharidne waale ko saaf dikhe.</p>'+
+  return ownerH()+(gated()?gateH():'<div class="box"><b>Apna product becho</b><span class="tag" style="margin-left:8px">'+(isOwner?"Owner · unlimited":active()?"Plan active · "+Math.ceil((planExp-Date.now())/864e5)+" din baaki":products.filter(p=>p.uid===uid).length+"/"+FREE+" free")+'</span><p class="mu">10 tak photo lagao. Photo HD mein save hoti hain taaki kharidne waale ko saaf dikhe.</p>'+
   '<label>Product ka naam</label><input id="sn" maxlength="80">'+
   '<label>Selling price (₹)</label><input id="sp" type="number" inputmode="numeric">'+
   '<label>MRP (₹, optional)</label><input id="sm" type="number" inputmode="numeric">'+
@@ -136,7 +136,8 @@ function sellH(){
   '<div class="pol">Dhyan rahe: buyer 30 minute mein cancel kar sakta hai aur delivery ke 7 din tak return maang sakta hai. Refund aapko buyer ki UPI ID par bhejna hoga.</div>'+
   '<button class="btn" data-act="list" id="lb">Product list karo</button><div id="se" class="mu" style="color:var(--er);margin-top:8px"></div></div>')+'<b>Meri listings</b><div id="mine" style="margin-top:8px"></div>';
 }
-function gated(){return (!isOwner||pv)&&!approved&&products.filter(p=>p.uid===uid).length>=FREE}
+function active(){return planExp>Date.now()}
+function gated(){return (!isOwner||pv)&&!active()&&products.filter(p=>p.uid===uid).length>=FREE}
 function qrSvg(t){
   try{
     const q=qrcode(0,"H");q.addData(t);q.make();
@@ -147,15 +148,15 @@ function qrSvg(t){
 }
 function gateH(){
   const fee=cfg.fee||20,u=cfg.upi||"8114238566@nyes";
-  const h='<div id="gate" class="box"><div style="font-size:40px">🔒</div><b>Product becho ke liye plan activate karo</b><p class="mu">Ek baar sirf <b>'+rs(fee)+'</b> pay karo. Uske baad aap unlimited product list kar sakte ho.</p>';
+  const h='<div id="gate" class="box"><div style="font-size:40px">🔒</div><b>'+(planExp?"Aapka 1 mahine ka plan khatam ho gaya":"Product becho ke liye plan activate karo")+'</b><p class="mu"><b>'+rs(fee)+'</b> mein 1 mahine ka plan. Plan active hone par aap 1 mahine tak product list kar sakte ho. 1 mahine baad dobara '+rs(fee)+' pay karna hoga.</p>';
   if(!u)return h+'<div class="mu" style="color:var(--er)">Owner ne abhi payment UPI set nahi ki hai. Thodi der baad try karo.</div></div>';
   const mc=isOwner?claims.find(c=>c.id===uid):myClaim;
-  if(mc)return h+'<div class="box">⏳ Aapka payment (UTR '+esc(mc.utr)+') verify ho raha hai. Approve hote hi plan active ho jayega.</div><button class="btn g" data-act="reclaim">Galat UTR? Dobara bhejo</button></div>';
+  if(mc)return h+'<div class="box">⏳ Aapka payment (UTR '+esc(mc.utr)+') verify ho raha hai. Approve hote hi 1 mahine ka plan active ho jayega.</div><button class="btn g" data-act="reclaim">Galat UTR? Dobara bhejo</button></div>';
   const link='upi://pay?pa='+encodeURIComponent(u)+'&pn=SACHIN%20KUMAR&am='+fee+'&cu=INR&tn=Listing%20plan',qr=qrSvg(link);
   return h+(qr?'<b>1. QR scan karke pay karo</b><div class="qr">'+qr+'</div><div class="mu" style="text-align:center">Kisi bhi UPI app se scan karo. Apne phone se ya kisi doosre phone se bhi scan karwa sakte ho.</div>':'')+
   '<b style="display:block;margin-top:14px">'+(qr?'2. ':'')+'Apne phone ki UPI app se</b><button class="btn" data-act="cp" data-v="'+esc(u)+'">📋 UPI ID copy karo</button><div class="mu" style="margin-top:6px">Copy karke apni UPI app (GPay, PhonePe, Paytm…) kholo, “Send money” mein ID daalo aur '+rs(fee)+' bhejo.</div><a class="btn g" href="'+esc(link)+'">UPI app seedha kholo (sirf Chrome / browser mein chalta hai)</a>'+
   '<b style="display:block;margin-top:14px">'+(qr?'3. ':'')+'Ya UPI ID par bhejo</b><div class="box" style="margin:6px 0"><b>'+esc(u)+'</b></div><div class="mu">'+rs(fee)+' bhejna hai.</div>'+
-  '<label style="display:block;margin-top:14px">Payment ke baad UTR / transaction number (kisi bhi phone se pay kiya ho)</label><input id="gu"><div id="ge" class="mu" style="color:var(--er)"></div><button class="btn" data-act="claim">Payment ho gaya – plan activate karo</button></div>';
+  '<label style="display:block;margin-top:14px">Payment ke baad UTR / transaction number (kisi bhi phone se pay kiya ho)</label><input id="gu"><div id="ge" class="mu" style="color:var(--er)"></div><button class="btn" data-act="claim">Payment ho gaya – 1 mahine ka plan activate karo</button></div>';
 }
 let ownerOpen=false,pv=false;
 function ownerH(){
@@ -361,7 +362,7 @@ document.addEventListener("click",async e=>{
     t.textContent=ok?"✓ Copy ho gaya: "+v:"Copy nahi hua. ID: "+v}
   else if(a==="reclaim"){try{await db.collection("claims").doc(uid).delete()}catch(x){}}
   else if(a==="ocfg"){const u=$("#ou").value.trim(),f=+$("#of").value||20,m=$("#oe");if(!upiOk(u))return m.textContent="Sahi UPI ID daalo.";try{await db.collection("settings").doc("owner").set({upi:u,fee:f})}catch(x){m.textContent="Save nahi hua."}}
-  else if(a==="oap"&&isOwner)conf("Pehle apne UPI app mein check karo ki payment aa gaya hai. Tabhi approve karo.",async()=>{try{await db.collection("approved").doc(id).set({t:Date.now()});await db.collection("claims").doc(id).delete()}catch(x){}closeOv()});
+  else if(a==="oap"&&isOwner)conf("Pehle apne UPI app mein check karo ki payment aa gaya hai. Tabhi approve karo.",async()=>{try{const od=await db.collection("approved").doc(id).get(),oe=od.exists&&od.data().exp?od.data().exp:0,now=Date.now();await db.collection("approved").doc(id).set({t:now,exp:Math.max(now,oe)+30*864e5});await db.collection("claims").doc(id).delete()}catch(x){}closeOv()});
   else if(a==="orj"&&isOwner)conf("Is payment ko reject karna hai?",async()=>{try{await db.collection("claims").doc(id).delete()}catch(x){}closeOv()});
   else if(a==="stock"){const p=products.find(x=>x.id===id);if(p&&p.uid===uid&&db)try{await db.collection("products").doc(id).update({out:!p.out})}catch(x){}}
   else if(a==="del")delP(id);
